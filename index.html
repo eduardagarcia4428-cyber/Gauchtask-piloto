@@ -18,5 +18,18 @@
     <h1>GauchTask</h1>
     <p>Base publicada no GitHub Pages. Próximo passo: substituir este ficheiro pela versão completa do protótipo sem funções de teste.</p>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://grzkvjgnmxlvevtjaznc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_vNJJdHPW29shKz7xGVBjog__noBA2Og";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  sb.from('shifts').select('id').limit(1)
+    .then(({ error }) => {
+      if (error) console.error('Erro Supabase:', error.message);
+      else console.log('Supabase ligado com sucesso!');
+    });
+</script>
+
 </body>
 </html>
